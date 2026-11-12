@@ -21,6 +21,16 @@ runs in tests/regression/runs/ (gitignored).  The driver needs the Intel
 runtime, so each run is started through config/machine.sh with
 SETVARS_COMPLETED unset first, or setvars.sh silently does nothing.
 
+Run it on merlin.  The baseline holds the rounding of merlin's CPU, which has
+no AVX2.  Intel's math library (libimf, SVML) picks its code at run time from
+the CPU, and on arthur it takes AVX-512/AVX2 paths that round differently, so
+there every case DIFFERS by design, by up to ~2e-6 relative (a last-digit flip
+in a few output columns; same orbits, same convergence).  The script says so
+when it starts on an AVX2 machine.  From arthur, with a driver built on merlin
+(see model/Makefile):
+
+    srun -w merlin python tests/regression/run_regression.py
+
 Exit status is 0 when every case matches its baseline, 1 otherwise.
 """
 import argparse
@@ -117,6 +127,26 @@ def compare(tag, rundir):
     return not notes, notes + warnings
 
 
+def cpu_has_avx2():
+    """True on a CPU whose libimf code paths differ from the baseline's."""
+    try:
+        with open('/proc/cpuinfo') as f:
+            for line in f:
+                if line.startswith('flags'):
+                    return 'avx2' in line.split()
+    except OSError:
+        pass
+    return False
+
+
+AVX2_NOTE = """\
+NOTE: this CPU has AVX2 and the baseline was recorded on merlin's, which has
+not.  Intel's math library takes different code here, so expect every case to
+differ in its last digits.  Check against the baseline on merlin instead:
+    srun -w merlin python tests/regression/run_regression.py
+"""
+
+
 def record(tag, rundir):
     base = os.path.join(BASELINE, tag)
     if os.path.isdir(base):
@@ -135,6 +165,9 @@ def main():
     ap.add_argument('--cases', nargs='*', help='case names to run (default: all)')
     ap.add_argument('--jobs', type=int, default=4)
     ap.add_argument('--timeout', type=float, default=3600.0)
+    ap.add_argument('--any-cpu', action='store_true',
+                    help='allow --record on an AVX2 CPU (arthur), whose rounding '
+                         'differs from the baseline machine\'s')
     args = ap.parse_args()
 
     cases = sorted(glob.glob(os.path.join(CASES, '*.nml')))
@@ -147,6 +180,13 @@ def main():
         sys.exit('driver not found: %s' % args.driver)
     os.makedirs(RUNS, exist_ok=True)
 
+    if cpu_has_avx2():
+        if args.record and not args.any_cpu:
+            sys.exit('refusing to --record on an AVX2 CPU: the baseline holds merlin\'s\n'
+                     'rounding, and one recorded here would differ from it in every case.\n'
+                     'Record on merlin (srun -w merlin ...), or pass --any-cpu.')
+        if not args.record:
+            print(AVX2_NOTE)
     print('driver: %s' % os.path.abspath(args.driver))
     ok_all = True
     with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
@@ -156,6 +196,10 @@ def main():
             if rc != 0:
                 ok_all = False
                 print('%-24s FAILED (rc=%s, %.0f s)' % (tag, rc, secs))
+                with open(os.path.join(rundir, 'out', 'stdout.txt'), errors='replace') as f:
+                    if 'ISA level is lower than required' in f.read():
+                        print('    this driver was linked on arthur and cannot load on this CPU;'
+                              ' rebuild it on merlin (see model/Makefile)')
                 continue
             if args.record:
                 record(tag, rundir)
