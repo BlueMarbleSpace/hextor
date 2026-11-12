@@ -156,12 +156,13 @@ CP_CO2_TDEP = True     # temperature-dependent cp for the CO2 share of dry air
 H2O_EOS = 'nonideal'   # Kasting (1988) non-ideal steam adiabat (needed hot-end)
 H2O_CONTINUUM = 'mtckd'  # MT_CKD 3.3, as used by ExoCAM in the SAMOSA protocol
 
-# This machine is a 6-core Xeon with hyperthreading (12 logical CPUs).  The
-# workload is memory-bandwidth bound — each process carries a ~240 MB ExoRT
-# working set — so throughput saturates at ~38 records/s around 3-4 workers
-# and DEGRADES beyond that (12 workers measured 9 records/s, worse than a
-# single process).  Raise this only on a machine with real cores to spare.
-NWORKERS = 4
+# The workload is memory-bandwidth bound: each process carries a ~240 MB ExoRT
+# working set.  On arthur (48 cores, 2026-11-12) throughput was 72 records/s
+# with 1 worker, 241 with 4, 504 with 16, 575 with 32 and ~600 with 64, so 16
+# gets ~85% of the peak with a quarter of the CPUs.  merlin, where the tables
+# used to be built, saturated at ~38 records/s around 3-4 workers and degraded
+# beyond; HEXTOR builds its tables on arthur only now (CLAUDE.md).
+NWORKERS = 16
 TIMEOUT = 600          # seconds per ExoColumn run
 
 

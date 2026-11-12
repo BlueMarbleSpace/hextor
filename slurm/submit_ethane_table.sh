@@ -7,16 +7,18 @@
 #
 #   NICE     default 9999.  Priority here is 10000 x partition factor - nice,
 #            and priority 0 means HELD, so 9999 -> priority 1 is the floor.
-#   MAXCONC  default 4.  ExoColumn is memory-bandwidth bound (~240 MB/process);
-#            throughput on this 6-core/12-thread box peaks at 3-4 concurrent and
-#            falls beyond, so running more tasks at once finishes no sooner.
+#   MAXCONC  default 16.  ExoColumn is memory-bandwidth bound (~240 MB/process).
+#            Measured on arthur (2026-11-12, 64 CPUs): 72 records/s with 1
+#            worker, 241 with 4, 504 with 16, 575 with 32, ~600 with 64, so 16
+#            gets ~85% of the peak with a quarter of the CPUs.  (merlin, where
+#            these tables used to be built, peaked at 3-4 workers, ~38/s.)
 set -eo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 source "$HERE/ethane_table_common.sh"
 # Deliberately NOT sourcing setvars.sh here: the manifest step only parses text
 # files, and whatever this shell exports is inherited by every job it submits.
 NICE=${NICE:-9999}
-MAXCONC=${MAXCONC:-4}
+MAXCONC=${MAXCONC:-16}
 MAXTASKS=1000          # MaxArraySize is 1001 here, so indices must stay <= 1000
 mkdir -p "$LOGDIR"
 
