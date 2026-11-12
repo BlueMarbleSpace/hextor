@@ -1,0 +1,2 @@
+# orbits flag dOLR(W/m2) dTglob(K) asymNS(K) [orbits to the halt; flag 1 = year-to-year test met, p = 2..4: repeats over a p-year cycle (cnvgcycle), 0 = iteration cap; final year-to-year changes; max |T(k)-T(-k)| of the annual means]
+    52 1   1.526E-05   1.199E-04    6.4827

@@ -28,6 +28,10 @@ calibrate_earth_runs/
 
 # Scratch runs of the golden-output regression test.
 tests/regression/runs/
+# The baseline's model output is named *.out like any run's, but it is the
+# reference the suite compares against, so it must be tracked.  Without this
+# line only stdout.txt was committed, and a fresh clone compared nothing else.
+!tests/regression/baseline/**
 
 # Scratch runs of tools/run_fillet.py (results, lat files and logs beside it are kept).
 fillet/runs/

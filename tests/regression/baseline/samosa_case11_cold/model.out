@@ -1,0 +1,68 @@
+
+OBLIQUITY:  0.00 degrees
+
+SUMMARY
+   planet average temperature = 225.518 Kelvin
+   planet average albedo =   0.160
+   planet average insolation = 225.859 Watts/m^2
+   planet average outgoing infrared = 188.403 Watts/m^2
+   total pressure pg0 = .100E+00 bars
+   co2 partial pressure = .400E-03 bars
+   n2 partial pressure = .100E+00 bars
+   h2 partial pressure = .000E+00 bars
+   thermal diffusion coefficient (D) = .246E+01 Watts/m^2 K
+   moist static energy diffusion, rhmoist = 0.800
+   convergence to final temperature profile in 0.194E+08 seconds
+
+ZONAL STATISTICS
+ latitude(deg)  ave temp(K)  min temp(K)  @dec(deg)  max temp(K)  @dec(deg)  planet albe
+    -85.          188.823      188.822       0.00      188.823       0.00        0.208      117.290        0.000
+    -75.          189.250      189.249       0.00      189.250       0.00        0.208      117.904        0.000
+    -65.          190.524      190.523       0.00      190.524       0.00        0.208      119.863        0.000
+    -55.          192.633      192.633       0.00      192.633       0.00        0.208      123.413        0.000
+    -45.          195.623      195.622       0.00      195.623       0.00        0.208      128.444        0.000
+    -35.          199.582      199.581       0.00      199.582       0.00        0.208      135.106        0.000
+    -25.          204.640      204.640       0.00      204.641       0.00        0.203      143.363        0.000
+    -15.          210.963      210.962       0.00      210.963       0.00        0.196      153.892        0.000
+     -5.          218.728      218.728       0.00      218.729       0.00        0.192      168.457        0.000
+      5.          228.020      228.020       0.00      228.020       0.00        0.187      187.777       63.801
+     15.          237.821      237.820       0.00      237.821       0.00        0.183      210.117      190.220
+     25.          246.365      246.365       0.00      246.366       0.00        0.179      230.933      312.378
+     35.          252.901      252.901       0.00      252.902       0.00        0.174      247.377      426.395
+     45.          257.642      257.642       0.00      257.643       0.00        0.170      259.546      528.202
+     55.          261.013      261.013       0.00      261.014       0.00        0.167      268.270      614.182
+     65.          263.338      263.338       0.00      263.339       0.00        0.121      274.402      717.349
+     75.          264.700      264.700       0.00      264.700       0.00        0.113      277.993      771.048
+     85.          265.152      265.152       0.00      265.152       0.00        0.110      279.185      797.527
+
+ICE LINES (Tave = 263.15K)
+  ice-line latitude =  64.2 degrees.
+   planet is an ice-ball.
+
+CO2 CLOUDS
+  planet average co2 cloud coverage = 0.000
+
+GEOGRAPHIC DATA
+planet ocean fraction: 1.0
+coast latitude:   0.0
+geography: 4
+number of belts: 18
+  latitude of belt center  belt ocean fraction
+           -85.0                   1.000
+           -75.0                   1.000
+           -65.0                   1.000
+           -55.0                   1.000
+           -45.0                   1.000
+           -35.0                   1.000
+           -25.0                   1.000
+           -15.0                   1.000
+            -5.0                   1.000
+             5.0                   1.000
+            15.0                   1.000
+            25.0                   1.000
+            35.0                   1.000
+            45.0                   1.000
+            55.0                   1.000
+            65.0                   1.000
+            75.0                   1.000
+            85.0                   1.000
