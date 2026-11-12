@@ -10,6 +10,8 @@
 #SBATCH --time=06:00:00
 # If every column is cached this takes minutes.  If it runs out of time while
 # retrying failed columns, just resubmit: each finished column is already cached.
+#SBATCH --nodelist=arthur
+# On arthur, like the array tasks, since it computes any column they left.
 #SBATCH --chdir=/models/hextor
 #SBATCH --output=/models/hextor/model/radiation/slurm_logs/eth_assemble_%j.out
 set -eo pipefail

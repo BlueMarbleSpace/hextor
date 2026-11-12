@@ -7,9 +7,11 @@
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=1000M
 #SBATCH --time=01:10:00
-# 2 columns x COLUMN_TIMEOUT (1800 s) + overhead.  Typical is 10-20 min; keeping
-# the limit realistic lets a task use merlin's 4 night-only CPUs, which Slurm
-# grants only to jobs that will end before the 07:00 daytime reservation.
+# 2 columns x COLUMN_TIMEOUT (1800 s) + overhead.  Typical is 10-20 min.
+#SBATCH --nodelist=arthur
+# camelot: tables are built on arthur only.  The same ExoColumn binary rounds
+# differently on merlin (Intel's math library picks code by CPU; ~1e-7), so a
+# table whose tasks spilled onto merlin would depend on where each one landed.
 #SBATCH --chdir=/models/hextor
 #SBATCH --output=/models/hextor/model/radiation/slurm_logs/eth_%A_%a.out
 set -eo pipefail
