@@ -6,6 +6,9 @@
 ! cloudir = 10.28 W/m2, give 287.85 K and a global albedo of 0.300.  d0 = 0.58
 ! is unchanged from the v1 calibration.
 !
+! The table is not in the repository: download it from Zenodo,
+! https://doi.org/10.5281/zenodo.25494719, into model/radiation/.
+!
 ! Why clouds: input.nml.earth reaches ~286 K on the legacy v1 table with no
 ! clouds only because that table clamps the 0.06 ocean to a 0.2 surface albedo
 ! and has no OLR saturation.  On the ExoColumn tables the same cloud-free

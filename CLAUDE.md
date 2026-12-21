@@ -229,7 +229,7 @@ The `namelists/` directory contains 30+ pre-configured scenarios (Earth aquaplan
 
 ## Key Technical Notes
 
-- The radiation HDF5 lookup tables must be present at the path `model/radiation/` points to for the model to run. In practice the small ones (1.5–6 MB) *are* tracked in git; the CH4-resolved table is ~45 MB and is deliberately left untracked. The per-column build caches (`*.h5.cache/`) and build logs are gitignored.
+- The radiation HDF5 lookup tables must be present at the path `model/radiation/` points to for the model to run. In practice the small ones (1.5–6 MB) *are* tracked in git, except the two Sun tables: `radiation_N2_CO2_Sun_p.h5` and `radiation_N2_CO2_CH4_Sun_p.h5` (4.6 and 46.8 MB) are deliberately left untracked. 4.3.0 names both but never shipped them. Since 2026-12-21 they are on Zenodo, **10.5281/zenodo.25494719**, a dataset that supplements 4.3.0. Its README records the RH = 1 bias and ExoRT's H2O-opacity correction, made after the tables were built. The per-column build caches (`*.h5.cache/`) and build logs are gitignored.
 - Compiler flags include `-parallel` (ifort) — the model supports light multi-threading through the HDF5 layer.
 - `model/driver` (the compiled binary) and output files in `model/out/` are gitignored.
 - `input.nml` at the repo root is gitignored; `model/input.nml` is the copy used at runtime (written by `runEBM.sh`).

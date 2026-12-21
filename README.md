@@ -21,7 +21,11 @@ README file for release 4.3.0
 4. Copy a namelist template from `./namelists/` to `./input.nml` and edit it.
    `radfile` in `&radiation` selects the HDF5 radiation lookup table under
    `model/radiation/`; the legacy 1 bar tables and the pressure-resolved tables
-   (with or without a CH4 axis) are detected automatically.
+   (with or without a CH4 axis) are detected automatically. Two of them are too
+   large for the repository: download `radiation_N2_CO2_Sun_p.h5` and
+   `radiation_N2_CO2_CH4_Sun_p.h5` from https://doi.org/10.5281/zenodo.25494719
+   into `model/radiation/`. The CH4 table is the one
+   `namelists/input.nml.earth.ch4` is calibrated against.
 
 5. The integration runs to the convergence test (`iterhalt = .true.`,
    `fluxcnvg`, optionally `cnvgcycle`) with a hard cap of `niter = 5000` orbits
@@ -42,7 +46,8 @@ README file for release 4.3.0
 
 `python tests/regression/run_regression.py` runs eight published
 configurations and compares every output file byte for byte with the recorded
-baseline. Run it after any change to `driver.f` or `radiation.f90`. Physics or
+baseline. The `earth_ch4` case needs the CH4 Sun table from Zenodo (step 4).
+Run it after any change to `driver.f` or `radiation.f90`. Physics or
 numerics changes go behind namelist switches whose defaults keep every case
 identical; `tools/switch_sensitivity.py` measures what a switch does.
 
